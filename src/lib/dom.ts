@@ -64,6 +64,8 @@ export function highlight(element: HTMLElement): void {
     element,
     window.setTimeout(() => {
       element.classList.remove("is-focused");
+      // scrollToPerson adds tabindex=-1; drop it with the highlight.
+      element.removeAttribute("tabindex");
       highlightTimers.delete(element);
     }, 4200),
   );

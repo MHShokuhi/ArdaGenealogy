@@ -127,6 +127,7 @@ export { ERA_ORDER } from "../../shared/eras.mjs";
  * @property {import("./dates.mjs").DateValue | null} [death]
  * @property {string} [title]
  * @property {string | null} [nation]
+ * @property {TreeId} [searchTree] Tree a global search result for this person opens.
  * @property {string | null} [ardaUrl]
  * @property {string} [nameFa]
  * @property {string[]} [noteIds]
@@ -251,6 +252,17 @@ function validateOverrides(value, file) {
     file,
     "{ people }",
   );
+  const people = /** @type {{people?: Record<string, unknown>}} */ (value).people;
+  for (const [name, override] of Object.entries(people ?? {})) {
+    assertShape(isPlainObject(override), file, `people["${name}"] to be an object`);
+    const searchTree = /** @type {Record<string, unknown>} */ (override).searchTree;
+    if (searchTree === undefined) continue;
+    assertShape(
+      typeof searchTree === "string" && TREES.some((tree) => tree.id === searchTree),
+      file,
+      `people["${name}"].searchTree to be a tree id (${TREES.map((tree) => tree.id).join(", ")})`,
+    );
+  }
   return value;
 }
 

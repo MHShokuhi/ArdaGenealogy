@@ -47,7 +47,7 @@ contract and prove that two builds are byte-identical.
 - `notes`: notes keyed by id.
 - `people`: keyed by a stable per-tree key such as `eldar:p:elrond`. Keys are
   derived from `slugify(name)` (falling back to the GEDCOM id) and may gain a
-  `-<title>` or `-<n>` suffix on collision, resolved in source order.
+  `-<title>` or `-<n>` suffix on collision, resolved in GEDCOM id order.
 - `components`: connected components. Each component has generation rows; each
   row has family groups; each group has the parent keys and child keys. The
   tree page renders components of 3 or more people as main components and
@@ -61,8 +61,9 @@ it keeps the entries from the first non-combined tree in `TREES` order (Elves �
 Fathers of Men → Men → Dwarves → Hobbits); the combined `arda` tree is
 preference 99 and only wins when no other tree has that identity (lowest
 preference wins). A global result therefore opens one specific tree instead of
-`arda` — for example Aragorn opens in Elves. Namesakes in the same tree are
-kept. A per-person preference is future work.
+`arda`. Namesakes in the same tree are kept. A person can override the tree
+choice with `searchTree` in `data/overrides.json`; for example Aragorn opens in
+Men instead of Elves, where he appears only as Arwen's husband.
 
 ## Front end
 
@@ -159,7 +160,12 @@ about-page render test does not depend on a developer's local `.env`.
 - **No framework.** The page is mostly static HTML plus a handful of delegated
   events; a framework would add weight and state for no gain.
 - **Precomputed generations.** Family graphs are DAGs, not trees. Longest-path
-  generations handle multiple ancestries without duplicating people.
+  generations handle multiple ancestries without duplicating people. A
+  married-in spouse with no recorded parents is lifted to the spouse's
+  generation, and their descendants are settled afterwards, so a Man such as
+  Aragorn does not appear above Arwen in the Elves tree. Rows are ancestry
+  depth, not a chronological family row: in the combined tree a couple can sit
+  far apart when both have recorded ancestries of very different lengths.
 - **Conservative external links.** A missing link is better than a wrong one.
 - **Notes over silent edits.** Disputed lore stays visible in the data and in
   the UI.

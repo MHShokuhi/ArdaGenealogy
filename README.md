@@ -126,7 +126,7 @@ ArdaGenealogy/
 ├─ src/                  Vite app (TypeScript, no UI framework)
 │  ├─ app/               Routing, search, state, collapsing, focus scrolling
 │  ├─ components/        Search, person card, icons
-│  ├─ lib/               Search, dates, router, DOM helpers
+│  ├─ lib/               Search, formatting, router, DOM helpers
 │  ├─ views/             Home, tree, guide, about, notfound, layout
 │  └─ i18n.ts, config.ts, data.ts, types.ts, main.ts, styles.css
 ├─ tests/                Vitest and Playwright tests

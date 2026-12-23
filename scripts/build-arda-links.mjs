@@ -7,7 +7,7 @@
  * rather than a wrong one. Manual corrections belong in
  * data/arda-links.overrides.json.
  */
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { foldLatin } from "../shared/normalize.mjs";
@@ -285,8 +285,9 @@ async function main() {
     ),
   ].sort((a, b) => foldLatin(a).localeCompare(foldLatin(b), "en"));
 
+  const tempOutput = `${OUTPUT}.tmp`;
   writeFileSync(
-    OUTPUT,
+    tempOutput,
     `${JSON.stringify(
       {
         source: INDEX_URL,
@@ -310,6 +311,9 @@ async function main() {
       2,
     )}\n`,
   );
+  // Swap only a complete file into place; an interrupted run must not corrupt
+  // the committed link table that every build reads.
+  renameSync(tempOutput, OUTPUT);
 
   console.log(
     `Arda links: ${matches.length}/${people.length} people matched, ${Object.keys(byName).length} unambiguous names, ${unmatchedNames.length} unmatched.`,

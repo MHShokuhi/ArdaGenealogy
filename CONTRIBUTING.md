@@ -32,7 +32,8 @@ byte-identical keeps the build reproducible.
 
 Use the curated files instead:
 
-- `data/overrides.json` for a researched date, title, nation or name correction.
+- `data/overrides.json` for a researched date, title, nation, name or search-tree
+  correction.
 - `data/notes.json` for a lineage disagreement or a structural note. Give the
   note an `id`, Persian and English text, `match.names` (folded display names)
   and/or `match.titles`, and source URLs. A note with neither `match.names` nor

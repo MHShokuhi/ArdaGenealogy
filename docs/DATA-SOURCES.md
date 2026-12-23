@@ -21,8 +21,10 @@
    missing `FAMC` gets that family as its parent family, and a spouse listed in a
    family but missing `FAMS` gets the matching entry.
 4. Generations are the longest path from a parentless ancestor inside each
-   connected component. Generation rows are 0-based in the JSON; the UI numbers
-   them from 1.
+   connected component. A married-in spouse with no recorded parents is then
+   lifted to the spouse's generation and their descendants are settled, so a
+   marriage does not put one partner at the top of the tree. Generation rows are
+   0-based in the JSON; the UI numbers them from 1.
 5. Each person is placed exactly once, in a family group inside a generation.
    A data-integrity test enforces that the union of all groups equals the set of
    people with no duplicates.

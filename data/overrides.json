@@ -1,7 +1,8 @@
 {
   "people": {
     "aragorn": {
-      "nation": "numenorean"
+      "nation": "numenorean",
+      "searchTree": "atani"
     },
     "duilin of gondolin": {
       "ardaUrl": null

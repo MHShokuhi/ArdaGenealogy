@@ -8,7 +8,7 @@ when a name is shared).
 نشانهٔ یادداشت کنار نام یعنی منابع دربارهٔ نسب آن فرد اختلاف دارند. دادهٔ اصلی
 تغییر نکرده، اما اختلاف در کارت و در همین فایل توضیح داده شده است.
 
-Last reviewed: **2026-12-13**.
+Last reviewed: **2026-12-23**.
 
 ---
 
@@ -130,8 +130,14 @@ invent a father or mother.
   not mean the person never died or was never born.
 - **Nation labels.** The custom `NATI` field comes from the source and
   sometimes reflects the tree rather than the character's race. Aragorn, for
-  example, is labelled an Elf in the raw data; `data/overrides.json` corrects him
-  to Dúnedain. Further corrections are welcome.
+  example, is a Man who appears in the Elves tree as Arwen's husband;
+  `data/overrides.json` refines his nation to Dúnedain. Further corrections are
+  welcome.
+- **Married-in spouses.** A spouse with no recorded parents in a tree is placed
+  at the spouse's generation instead of at the top as a founder. The Elves tree
+  therefore shows Aragorn beside Arwen, not in generation 1. Two partners who
+  both have recorded ancestries keep their own ancestry depth, which can differ
+  widely in the combined tree.
 - **Era mixing.** Years in different eras are not comparable as plain numbers.
   Always read the era code with the year.
 

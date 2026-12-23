@@ -58,6 +58,17 @@ describe("curated config", () => {
     expect(() => loadCurated(root)).not.toThrow();
     write("notes.json", { notes: {} });
     expect(() => loadCurated(root)).toThrow(/Invalid structure in data\/notes\.json/);
+
+    write("notes.json", { notes: [] });
+    write("overrides.json", {});
+    expect(() => loadCurated(root)).not.toThrow();
+    write("overrides.json", { people: { "bad entry": "nope" } });
+    expect(() => loadCurated(root)).toThrow(/data\/overrides\.json.*bad entry/);
+    write("overrides.json", { people: { "bad tree": { searchTree: "atni" } } });
+    expect(() => loadCurated(root)).toThrow(/data\/overrides\.json.*searchTree/);
+    write("overrides.json", { people: { "bad type": { searchTree: 3 } } });
+    expect(() => loadCurated(root)).toThrow(/data\/overrides\.json.*searchTree/);
+    write("overrides.json", { people: {} });
   });
 
   it("reads every file listed in CURATED_DATA_FILES", () => {
@@ -169,6 +180,35 @@ describe("search index", () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("identity collisions"));
   });
 
+  it("honours a searchTree override and falls back when that tree is absent", () => {
+    const person = (name: string, identity: string, extra = {}) => ({
+      key: `p:${name}`,
+      identity,
+      name,
+      aliases: [],
+      title: null,
+      nation: null,
+      birth: null,
+      ...extra,
+    });
+    const eldar = {
+      meta: { id: "eldar" },
+      people: {
+        "p:A": person("A", "same|b1"),
+        "p:B": person("B", "other|b2", { searchTree: "casari" }),
+      },
+    };
+    const atani = {
+      meta: { id: "atani" },
+      people: { "p:A2": person("A2", "same|b1", { searchTree: "atani" }) },
+    };
+
+    expect(buildSearchIndex([eldar, atani] as never).map((entry) => entry.tree)).toEqual([
+      "atani",
+      "eldar",
+    ]);
+  });
+
   it("writes trees and a manifest, with and without a combined tree", () => {
     const dir = tempDir();
     const manifestOf = () =>
@@ -194,6 +234,13 @@ describe("search index", () => {
     const { built, searchIndex } = runBuild({ outDir: dir });
     expect(built).toHaveLength(TREES.length);
     expect(searchIndex.length).toBeGreaterThan(0);
+    expect(searchIndex.find((entry) => entry.name === "Aragorn")?.tree).toBe("atani");
+    for (const tree of built) {
+      for (const person of Object.values(tree.people)) {
+        expect("identity" in person).toBe(false);
+        expect("searchTree" in person).toBe(false);
+      }
+    }
     expect(existsSync(join(dir, "manifest.json"))).toBe(true);
     expect(log).toHaveBeenCalledWith(expect.stringContaining("Built ArdaGenealogy data"));
   });
@@ -250,6 +297,7 @@ describe("model", () => {
           people: {
             "test person": {
               birth: { era: null, raw: "200", year: 200, day: null, month: null, estimated: false },
+              searchTree: "atani",
             },
           },
         },
@@ -260,6 +308,7 @@ describe("model", () => {
     const person = Object.values(tree.people)[0];
     expect(person?.birth?.year).toBe(200);
     expect((person as { identity?: string }).identity).toBe("test person|b200");
+    expect((person as { searchTree?: string }).searchTree).toBe("atani");
   });
 
   it("throws on a parentage cycle", () => {
@@ -484,6 +533,48 @@ describe("model", () => {
     const keys = row?.groups.map((group) => group.familyKey) ?? [];
     expect(keys).toContain(null);
     expect(keys).toContain("eldar:f:F2");
+  });
+
+  it("aligns a married-in spouse with the spouse's generation", () => {
+    const tree = buildFixture(`0 @I1@ INDI
+1 NAME Founder
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Heir
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I3@ INDI
+1 NAME Married In
+1 FAMS @F2@
+1 FAMS @F3@
+0 @I4@ INDI
+1 NAME Child
+1 FAMC @F3@
+0 @F1@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I2@
+0 @F3@ FAM
+1 HUSB @I3@
+1 CHIL @I4@
+`);
+    const rowOf = (name: string) => {
+      for (const component of tree.components) {
+        for (const generation of component.generations) {
+          for (const group of generation.groups) {
+            for (const key of group.childKeys) {
+              if (tree.people[key]?.name === name) return generation.index;
+            }
+          }
+        }
+      }
+      return -1;
+    };
+    expect(rowOf("Heir")).toBe(1);
+    expect(rowOf("Married In")).toBe(1);
+    expect(rowOf("Child")).toBe(2);
   });
 
   it("keeps isolated people and parentless family groups in one generation", () => {

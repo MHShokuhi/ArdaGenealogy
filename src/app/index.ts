@@ -129,6 +129,12 @@ function bindEvents(): void {
   root.addEventListener("pointerdown", (event) => {
     pointerDownInSearch = Boolean((event.target as HTMLElement).closest("[data-search-root]"));
   });
+  // A completed click no longer needs the focusout deferral. Without this, a
+  // click into the search box leaves the flag set and the next Tab-out keeps
+  // the results open.
+  root.addEventListener("click", () => {
+    pointerDownInSearch = false;
+  });
   root.addEventListener("focusout", (event) => {
     const searchRoot = (event.target as HTMLElement).closest<HTMLElement>("[data-search-root]");
     if (!searchRoot) return;

@@ -59,7 +59,8 @@ const MAIN_COMPONENT_MIN_SIZE = 20;
  *   parentFamily: string | null,
  *   spouseFamilies: string[],
  *   generation: number,
- *   component: string
+ *   component: string,
+ *   searchTree?: TreeId
  * }} Person
  */
 
@@ -260,6 +261,8 @@ export function buildTree(definition, inputs, usage, gedcomDir = GEDCOM_DIR) {
       component: "",
       noteIds: [],
       ardaUrl: null,
+      // Kept until the search index is built, then removed before emitting.
+      ...(override?.searchTree === undefined ? {} : { searchTree: override.searchTree }),
     });
     if (override) overridesByKey.set(key, override);
   }
@@ -431,6 +434,49 @@ export function buildTree(definition, inputs, usage, gedcomDir = GEDCOM_DIR) {
     return value;
   };
   for (const key of people.keys()) generation(key);
+
+  // A person with no recorded parents is a root, but a spouse who married into
+  // the line is not its founder. Lift them to the spouse's generation so they
+  // do not sit at the top of the page, then settle their descendants.
+  /**
+   * @param {string} personKey
+   * @param {string} spouseKey
+   * @returns {boolean} Whether the generation changed.
+   */
+  const liftToSpouse = (personKey, spouseKey) => {
+    if (mustGet(people, personKey).parents.length > 0) return false;
+    const spouseGeneration = mustGet(generationMemo, spouseKey);
+    if (spouseGeneration <= mustGet(generationMemo, personKey)) return false;
+    generationMemo.set(personKey, spouseGeneration);
+    return true;
+  };
+  // Repeat so a chain of parentless marriages converges regardless of the
+  // order families appear in the GEDCOM. Values only rise to an existing
+  // maximum, so this terminates.
+  for (let lifted = true; lifted; ) {
+    lifted = false;
+    for (const family of families.values()) {
+      if (!family.husband || !family.wife) continue;
+      if (liftToSpouse(family.husband, family.wife)) lifted = true;
+      if (liftToSpouse(family.wife, family.husband)) lifted = true;
+    }
+  }
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const family of families.values()) {
+      const parentGenerations = [family.husband, family.wife]
+        .filter((key) => key !== null)
+        .map((key) => mustGet(generationMemo, key));
+      if (parentGenerations.length === 0) continue;
+      const childGeneration = Math.max(...parentGenerations) + 1;
+      for (const childKey of family.children) {
+        if (mustGet(generationMemo, childKey) < childGeneration) {
+          generationMemo.set(childKey, childGeneration);
+          changed = true;
+        }
+      }
+    }
+  }
 
   // Connected components over the person/family graph.
   /** @type {Map<string, Set<string>>} */
@@ -651,7 +697,8 @@ export function buildTree(definition, inputs, usage, gedcomDir = GEDCOM_DIR) {
     }
   }
 
-  // Fields that only exist while building; the app never reads them.
+  // Fields used only by later build stages. `identity` and `searchTree` are
+  // kept for the search index and removed in emit.mjs before writing.
   for (const person of people.values()) {
     omit(person, ["id", "parentFamily", "spouseFamilies", "generation", "component"]);
   }

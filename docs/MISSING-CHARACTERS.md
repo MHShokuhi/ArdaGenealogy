@@ -8,7 +8,7 @@ placeholders, non-canon characters and game/film-only characters.
 ## Result
 
 The project's GEDCOM files held 724 people in the combined Arda tree before the
-comparison and 844 after the import. 120 canon characters were missing and have
+comparison and 844 after the import (853 today). 120 canon characters were missing and have
 been added to `arda.ged`; each was also added to the people-group file that
 matches their race or people (`eldar.ged`, `atanatari.ged`, `atani.ged`,
 `casari.ged` or `periandi.ged`) where that file did not already hold them.

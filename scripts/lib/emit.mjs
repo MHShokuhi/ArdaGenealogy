@@ -46,7 +46,9 @@ export function dataHash() {
 /**
  * Global search index, deduplicated across trees. An identity keeps the entries
  * from the first non-combined tree in `TREES` order that contains it; the
- * combined Arda tree (preference 99) only wins when no other tree has it.
+ * combined Arda tree (preference 99) only wins when no other tree has it. A
+ * person's `searchTree` override wins over that order. Expects build-time
+ * `identity` and `searchTree` fields, so call it before `runBuild` strips them.
  * @param {TreeData[]} built
  * @returns {SearchEntry[]}
  */
@@ -54,10 +56,19 @@ export function buildSearchIndex(built) {
   // Search preference is explicit, so reordering TREES (the home layout) does
   // not change which tree a search result opens.
   const preference = new Map(TREES.map((tree) => [tree.id, tree.combined ? 99 : tree.searchRank]));
+  // A per-person `searchTree` override in overrides.json wins over tree order,
+  // so a character who appears in several trees opens where they belong.
+  /** @type {Map<string, Set<string>>} */
+  const preferredTrees = new Map();
   /** @type {Map<string, SearchEntry[]>} */
   const byIdentity = new Map();
   for (const tree of built) {
     for (const person of Object.values(tree.people)) {
+      if (person.searchTree) {
+        const trees = preferredTrees.get(person.identity) ?? new Set();
+        trees.add(person.searchTree);
+        preferredTrees.set(person.identity, trees);
+      }
       /** @type {SearchEntry} */
       const entry = {
         key: person.key,
@@ -86,10 +97,13 @@ export function buildSearchIndex(built) {
       if (collisionExamples.length < 3) collisionExamples.push(`${tree}:${identity}`);
     }
   }
-  const searchIndex = [...byIdentity.values()]
-    .flatMap((entries) => {
-      const best = Math.min(...entries.map((entry) => preference.get(entry.tree) ?? 50));
-      return entries.filter((entry) => (preference.get(entry.tree) ?? 50) === best);
+  const searchIndex = [...byIdentity.entries()]
+    .flatMap(([identity, entries]) => {
+      const preferred = preferredTrees.get(identity);
+      const pool = preferred ? entries.filter((entry) => preferred.has(entry.tree)) : entries;
+      const candidates = pool.length > 0 ? pool : entries;
+      const best = Math.min(...candidates.map((entry) => preference.get(entry.tree) ?? 50));
+      return candidates.filter((entry) => (preference.get(entry.tree) ?? 50) === best);
     })
     .sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name), "en"));
   if (collisions > 0) {
@@ -194,9 +208,12 @@ export function runBuild(options = {}) {
   );
 
   const searchIndex = buildSearchIndex(built);
-  // identity is a build-time grouping key only.
+  // identity and searchTree are build-time fields only.
   for (const tree of built) {
-    for (const person of Object.values(tree.people)) Reflect.deleteProperty(person, "identity");
+    for (const person of Object.values(tree.people)) {
+      Reflect.deleteProperty(person, "identity");
+      Reflect.deleteProperty(person, "searchTree");
+    }
   }
 
   // Write next to the output first: a failure mid-write must not destroy the
