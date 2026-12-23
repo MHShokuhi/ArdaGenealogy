@@ -1,0 +1,39 @@
+# Arda Genealogy
+
+> Bilingual (Persian first, English second) static genealogy archive for J.R.R.
+> Tolkien's legendarium: six family trees built from the Middle-earth Genealogy
+> Project's GEDCOM data, with search, generations, lineage notes and sourced
+> links to the Arda Encyclopedia.
+
+The site is a client-side single-page app served from the site root; there is
+no API, account or server runtime. Links below are relative to this site's root.
+
+## Data
+
+- [manifest.json](/data/manifest.json): trees, counts and the data hash that versions every other data file.
+- [search-index.json](/data/search-index.json): one search entry per person, deduplicated across trees.
+- [trees/arda.json](/data/trees/arda.json): the combined tree - people, families, notes, generations and family groups.
+- [trees/eldar.json](/data/trees/eldar.json): Elves and half-elves.
+- [trees/atanatari.json](/data/trees/atanatari.json): Fathers of Men, the Three Houses of the Edain.
+- [trees/atani.json](/data/trees/atani.json): Men of the Second and Third Ages.
+- [trees/casari.json](/data/trees/casari.json): Dwarves.
+- [trees/periandi.json](/data/trees/periandi.json): Hobbits.
+
+Each person entry carries a stable key, names (Latin and Persian where known),
+aliases, title, nation, dates, places, close relations and source links. The
+JSON contract is defined in `shared/contract.d.mts` in the source repository.
+
+## Documentation
+
+- [llms-full.txt](/llms-full.txt): the full project documentation in one file (README, architecture, data sources, deployment, glossary, lineage notes).
+
+## Source
+
+- [Code repository](https://github.com/MHShokuhi/ArdaGenealogy)
+- [Base genealogy data](https://github.com/RobSis/middle-earth-genealogy-project) (CC BY-SA 4.0)
+- [Arda Encyclopedia](https://arda.ir/)
+
+## Licence
+
+- Original code: MIT + NO CLAUDE License (MITNC-1.0), https://github.com/the-shop/mitnc
+- Genealogy data: CC BY-SA 4.0

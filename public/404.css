@@ -1,0 +1,39 @@
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+  /* A 60% scrim keeps the damask legible while text keeps >= 5:1 worst case. */
+  background: linear-gradient(#3c3d2b99, #3c3d2b99), #3c3d2b url("bg.jpg") repeat;
+  color: #f1ecdc;
+  font-family: Tahoma, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+main {
+  padding: 2rem;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: 2.4rem;
+}
+
+p {
+  margin: 0 0 1.2rem;
+  color: #cfc7ad;
+}
+
+a {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: #d9c27a;
+  color: #2b2618;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid #f1ecdc;
+  outline-offset: 3px;
+}

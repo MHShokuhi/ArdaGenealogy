@@ -1,0 +1,18 @@
+{
+  "byNameAndTitle": {
+    "legolas|woodland realm": "https://arda.ir/legolas/",
+    "turambar|king of gondor": "https://arda.ir/turambar-king-of-gondor/",
+    "turgon|24th ruling steward": "https://arda.ir/turgon-steward-of-gondor/",
+    "turgon|high king of the noldor": "https://arda.ir/turgon-king-of-gondolin/"
+  },
+  "byName": {
+    "aragorn": "https://arda.ir/aragorn-elessar/",
+    "gorhendad oldbuck": "https://arda.ir/gorhendad-oldbuck/",
+    "madoc brandybuck": "https://arda.ir/madoc-%e2%80%98proudneck%e2%80%99-brandybuck/",
+    "marmadoc brandybuck": "https://arda.ir/marmadoc-brandybuck-%e2%80%98the-masterful%e2%80%99/",
+    "peregrin took": "https://arda.ir/peregrin-%e2%80%98pippin%e2%80%99-took-i/",
+    "ponto baggins i": "https://arda.ir/ponto-baggins-son-of-balbo/",
+    "ponto baggins ii": "https://arda.ir/ponto-baggins-son-of-posco/",
+    "voronwe": "https://arda.ir/voronwe-elf-of-gondolin/"
+  }
+}

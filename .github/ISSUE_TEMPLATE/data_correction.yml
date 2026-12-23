@@ -1,0 +1,45 @@
+name: Data correction
+description: A name, date, parentage or link is wrong or missing.
+title: "data: "
+labels: [data]
+body:
+  - type: input
+    id: person
+    attributes:
+      label: Person
+      description: Name and tree, for example “Gil-galad, Arda tree”.
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field
+      options:
+        - Name or alias
+        - Birth or death date
+        - Parentage
+        - Spouse or children
+        - Title
+        - Arda Encyclopedia link
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current value
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed value
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Tolkien Gateway, The Encyclopedia of Arda, Arda Encyclopedia or a book with page numbers.
+    validations:
+      required: true

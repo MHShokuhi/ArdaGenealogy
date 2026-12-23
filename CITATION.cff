@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this genealogy archive, cite it as below."
+title: "Arda Genealogy"
+abstract: "A bilingual static genealogy explorer for J.R.R. Tolkien's legendarium, derived from the Middle-earth Genealogy Project GEDCOM data under CC BY-SA 4.0."
+type: software
+authors:
+  - name: "Mohammad H. (Elwë)"
+date-released: "2026-12-17"
+version: "1.0.0"
+license: ["LicenseRef-MITNC-1.0", "CC-BY-SA-4.0"]
+repository-code: "https://github.com/MHShokuhi/ArdaGenealogy"
+url: "https://github.com/MHShokuhi/ArdaGenealogy"
+keywords:
+  - Tolkien
+  - genealogy
+  - GEDCOM
+  - Middle-earth
+  - Persian
+  - Farsi

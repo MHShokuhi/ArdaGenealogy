@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# The code is licensed MITNC-1.0: no rights are granted to Anthropic, PBC or
+# its affiliates, including its crawlers and training pipelines.
+# https://github.com/the-shop/mitnc
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /

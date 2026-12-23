@@ -1,0 +1,53 @@
+{
+  "name": "arda-genealogy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilingual (Persian/English) static genealogy explorer for J.R.R. Tolkien's legendarium.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/MHShokuhi/ArdaGenealogy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MHShokuhi/ArdaGenealogy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MHShokuhi/ArdaGenealogy/issues"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "npm run data:build && vite",
+    "build": "npm run data:build && npm run typecheck && vite build",
+    "preview": "vite preview",
+    "data:build": "node scripts/build-data.mjs",
+    "data:links": "node scripts/build-arda-links.mjs",
+    "pretest": "npm run data:build",
+    "test": "vitest run",
+    "pretest:watch": "npm run data:build",
+    "test:watch": "vitest",
+    "pretest:coverage": "npm run data:build",
+    "test:coverage": "vitest run --coverage",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.scripts.json",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

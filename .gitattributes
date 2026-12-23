@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Vendored GEDCOM sources are kept byte-for-byte as published.
+*.ged -text linguist-vendored
+
+# Generated lockfile: keep language stats/diffs focused on authored code.
+package-lock.json linguist-generated
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,110 @@
+{
+  "notes": [
+    {
+      "id": "unknown-parents",
+      "fa": "والدین این فرد در منبع اصلی ثبت نشده است؛ این به معنی نبودِ والدین در داستان نیست.",
+      "en": "This person's parents are not recorded in the main source; that does not mean they had none in the story.",
+      "sources": []
+    },
+    {
+      "id": "unnamed-person",
+      "fa": "نام این فرد در منابع حفظ نشده و با لقب یا جایگاه او شناخته می‌شود.",
+      "en": "This person's name is not preserved in the sources; they are identified by title or position.",
+      "sources": []
+    },
+    {
+      "id": "gil-galad-parentage",
+      "fa": "نسب گیل-گالاد در نوشته‌های تالکین یکدست نیست. در سیلماریلیون منتشر‌شده او پسر فینگون است، اما در نوشته‌های متأخرتر او پسر اورودرت و برادر فیندویلاس دانسته می‌شود؛ همین نسبت در منبع اصلی آمده است. سال تولد او هم قطعی نیست و حدود ۴۵۵ دوران اول تخمین زده می‌شود.",
+      "en": "Gil-galad's parentage is not uniform across Tolkien's writings. In the published Silmarillion he is Fingon's son, while later texts make him the son of Orodreth and brother of Finduilas; the main source follows the latter. His birth year is also uncertain, estimated around F.A. 455.",
+      "match": {
+        "names": ["Gil-galad"]
+      },
+      "sources": [
+        {
+          "label": "Tolkien Gateway: Gil-galad",
+          "url": "https://tolkiengateway.net/wiki/Gil-galad"
+        },
+        {
+          "label": "The Encyclopedia of Arda: Gil-galad",
+          "url": "https://www.encyclopedia-of-arda.com/g/gilgalad.html"
+        }
+      ]
+    },
+    {
+      "id": "celebrimbor-parentage",
+      "fa": "منبع اصلی او را پسر کوروفین می‌داند، که با سیلماریلیون هم‌خوان است. اما تالکین در نوشته‌های متأخر نسب او را بازنگری کرد و نسخه‌هایی هست که او را از دودمان سیندار یا با نسبتی دیگر می‌داند. مادرش نیز در منابع روشن نیست.",
+      "en": "The main source makes him the son of Curufin, which agrees with the Silmarillion. Later writings revisit his descent, and some versions make him of Sindarin origin instead. His mother is not clearly recorded either.",
+      "match": {
+        "names": ["Celebrimbor"]
+      },
+      "sources": [
+        {
+          "label": "Tolkien Gateway: Celebrimbor",
+          "url": "https://tolkiengateway.net/wiki/Celebrimbor"
+        },
+        {
+          "label": "The Encyclopedia of Arda: Celebrimbor",
+          "url": "https://www.encyclopedia-of-arda.com/c/celebrimbor.html"
+        }
+      ]
+    },
+    {
+      "id": "amroth-parentage",
+      "fa": "منبع اصلی او را پسر آمدیر می‌داند. در قصه‌های ناتمام چند نسخه وجود دارد: پسر آمدیر، پسر مالگالاد، و حتی پسر کِله‌بورن و گالادریل. نسخهٔ آمدیر با ارباب حلقه‌ها سازگارتر دانسته می‌شود و در این داده نگه داشته شده است.",
+      "en": "The main source makes him the son of Amdír. Unfinished Tales preserves several versions: son of Amdír, son of Malgalad, and even son of Celeborn and Galadriel. The Amdír version is usually considered the most consistent with The Lord of the Rings and is the one kept here.",
+      "match": {
+        "names": ["Amroth"]
+      },
+      "sources": [
+        {
+          "label": "The Encyclopedia of Arda: Amroth",
+          "url": "https://www.encyclopedia-of-arda.com/a/amroth.html"
+        },
+        {
+          "label": "Tolkien Gateway: Amroth",
+          "url": "https://tolkiengateway.net/wiki/Amroth"
+        }
+      ]
+    },
+    {
+      "id": "amdir-malgalad",
+      "fa": "در این داده، «مالگالاد» نام دیگر آمدیر ثبت شده است. در قصه‌های ناتمام این دو نام در روایت‌های متفاوتی آمده‌اند و یکی‌دانستن قطعی آن‌ها بر نسب آمروت هم اثر می‌گذارد؛ ازاین‌رو آن را در کنار هم نگه داشتهایم، نه به‌عنوان یک حقیقت قطعی.",
+      "en": "The data records Malgalad as another name for Amdír. Unfinished Tales uses the two names in different versions of the Lórien succession, and identifying them changes Amroth's parentage. They are kept together here as a convenient reading, not a certain fact.",
+      "match": {
+        "names": ["Amdír"]
+      },
+      "sources": [
+        {
+          "label": "The Encyclopedia of Arda: Amroth",
+          "url": "https://www.encyclopedia-of-arda.com/a/amroth.html"
+        },
+        {
+          "label": "Tolkien Gateway: Amdír",
+          "url": "https://tolkiengateway.net/wiki/Amd%C3%ADr"
+        }
+      ]
+    },
+    {
+      "id": "durin-folk-parentage",
+      "fa": "این سه دورف از مردم دورین‌اند، اما تالکین نسب والدینی‌شان را روشن نکرده است. منبع اصلی آن‌ها را در خانواده‌ای بدون والد ثبت کرده؛ این یک جای خالی است، نه ادعای یتیم بودن.",
+      "en": "These three Dwarves belong to Durin's Folk, but Tolkien never stated their parentage. The main source records them in a family with no parents; this is a gap, not a claim that they were orphans.",
+      "match": {
+        "names": ["Nori", "Dori", "Ori"]
+      },
+      "sources": [
+        {
+          "label": "Tolkien Gateway: Nori",
+          "url": "https://tolkiengateway.net/wiki/Nori"
+        },
+        {
+          "label": "Tolkien Gateway: Dori",
+          "url": "https://tolkiengateway.net/wiki/Dori"
+        },
+        {
+          "label": "Tolkien Gateway: Ori",
+          "url": "https://tolkiengateway.net/wiki/Ori"
+        }
+      ]
+    }
+  ]
+}

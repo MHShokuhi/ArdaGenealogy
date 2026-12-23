@@ -1,0 +1,123 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    name: Resolve Pages address
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      base_path: ${{ steps.resolve.outputs.base_path }}
+      site_url: ${{ steps.resolve.outputs.site_url }}
+      repo_url: ${{ steps.resolve.outputs.repo_url }}
+    steps:
+      - id: resolve
+        name: Work out URL, base path and repository link
+        env:
+          SITE_URL: ${{ vars.VITE_SITE_URL }}
+          REPO_URL: ${{ vars.VITE_REPO_URL }}
+          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+        run: |
+          set -euo pipefail
+          repo="${GITHUB_REPOSITORY#*/}"
+          owner="${GITHUB_REPOSITORY%%/*}"
+          custom="${CUSTOM_DOMAIN:-}"
+          custom="${custom#http://}"
+          custom="${custom#https://}"
+          custom="${custom%/}"
+
+          site="${SITE_URL:-}"
+          if [ -z "$site" ]; then
+            if [ -n "$custom" ]; then
+              site="https://$custom"
+            elif [ "${repo%.github.io}" != "$repo" ]; then
+              site="https://$owner.github.io"
+            else
+              site="https://$owner.github.io/$repo"
+            fi
+          fi
+          site="${site%/}"
+
+          base="${BASE_PATH:-}"
+          if [ -z "$base" ]; then
+            if [ -n "$custom" ] || [ "${repo%.github.io}" != "$repo" ]; then
+              base="/"
+            else
+              base="/$repo/"
+            fi
+          fi
+          base="/${base#/}"
+          base="${base%/}/"
+
+          repo_url="${REPO_URL:-https://github.com/$GITHUB_REPOSITORY}"
+          repo_url="${repo_url%/}"
+
+          {
+            echo "site_url=$site"
+            echo "base_path=$base"
+            echo "repo_url=$repo_url"
+          } >> "$GITHUB_OUTPUT"
+          echo "GitHub Pages build: $site (base $base)"
+
+  verify:
+    name: Verify and build
+    needs: resolve
+    uses: ./.github/workflows/ci.yml
+    with:
+      vite_site_url: ${{ needs.resolve.outputs.site_url }}
+      vite_repo_url: ${{ needs.resolve.outputs.repo_url }}
+      base_path: ${{ needs.resolve.outputs.base_path }}
+    permissions:
+      contents: read
+
+  deploy-github-pages:
+    name: Deploy to GitHub Pages
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: dist
+          path: dist
+      - name: Set GitHub Pages custom domain
+        if: vars.PAGES_CUSTOM_DOMAIN != ''
+        env:
+          PAGES_CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
+        run: |
+          domain="${PAGES_CUSTOM_DOMAIN#http://}"
+          domain="${domain#https://}"
+          echo "${domain%/}" > dist/CNAME
+      - name: Mark the mirror as noindex
+        run: |
+          node --input-type=module -e '
+          import { readFileSync, writeFileSync } from "node:fs";
+          const tag = "<meta name=\"robots\" content=\"noindex\">";
+          for (const file of ["dist/index.html", "dist/404.html"]) {
+            const html = readFileSync(file, "utf8");
+            if (html.includes(tag)) continue;
+            if (!html.includes("</head>")) throw new Error("No </head> in " + file);
+            writeFileSync(file, html.replace("</head>", tag + "\n</head>"));
+          }'
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
