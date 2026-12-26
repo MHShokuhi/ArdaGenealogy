@@ -1626,8 +1626,11 @@ html[dir="rtl"] [data-collapsible].is-collapsed > header .collapse-toggle .icon 
   display: grid;
   position: fixed;
   inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
-  /* Physical right, not inline-end: it stays on the right in RTL too. */
-  right: calc(1rem + env(safe-area-inset-right, 0px));
+  inset-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+}
+
+html[dir="rtl"] .to-top {
+  inset-inline-end: calc(1rem + env(safe-area-inset-left, 0px));
 }
 
 .to-top:hover {

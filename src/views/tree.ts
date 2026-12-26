@@ -228,8 +228,6 @@ export function renderTreePage(tree: TreeData, locale: Locale): string {
   </div>
 </div>
 
-<button type="button" class="to-top" data-action="to-top" aria-label="${t(locale, "common.toTop")}" title="${t(locale, "common.toTop")}">${raw(icon("arrowUp"))}</button>
-
 ${raw(legendBlock)}
 
 <section class="genealogy" id="genealogy" aria-label="${name}">

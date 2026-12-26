@@ -244,3 +244,26 @@ test("navigating to a shorter page opens it at the top with focus on main", asyn
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator("#main")).toBeFocused();
 });
+
+test("to-top button is visible on English mobile pages", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/tree/eldar");
+  await expect(page.locator(".person-card").first()).toBeVisible();
+  await page.locator('[data-locale="en"]').click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.locator(".to-top")).toBeVisible();
+  const buttonBox = await page.locator(".to-top").boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(buttonBox!.x).toBeGreaterThan((await page.evaluate(() => window.innerWidth)) - 100);
+});
+
+test("to-top button is on the left side in Persian RTL on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#/tree/casari");
+  await page.locator('[data-locale="fa"]').click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator(".to-top")).toBeVisible();
+  const buttonBox = await page.locator(".to-top").boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(buttonBox!.x).toBeLessThan(100);
+});
