@@ -234,7 +234,8 @@ const en: Record<string, string> = {
   "common.estimated": "c.",
   "common.source": "Source",
   "common.notes": "Notes",
-  "common.toTop": "Back to top",
+  // Not "Back to top": Fanboy Annoyances hides [aria-label="Back to top"].
+  "common.toTop": "Return to top",
   "common.and": "and",
 
   "home.eyebrow": "An archive of lineages",
