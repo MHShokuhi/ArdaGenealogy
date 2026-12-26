@@ -77,6 +77,5 @@ export function renderLayout({ locale, active, content }: LayoutOptions): string
       <img src="${footerLogo}" width="66" height="66" alt="${t(locale, "site.name")}" loading="lazy" />
     </a>
   </div>
-  <button type="button" class="to-top" data-action="to-top" aria-label="${t(locale, "common.toTop")}" title="${t(locale, "common.toTop")}">${raw(icon("arrowUp"))}</button>
 </footer>`;
 }

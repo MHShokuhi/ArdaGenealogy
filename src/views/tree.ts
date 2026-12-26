@@ -234,5 +234,7 @@ ${raw(legendBlock)}
   <div class="genealogy-top" id="genealogy-top" tabindex="-1"></div>
   ${mainComponents.map((component) => raw(renderComponent(component, tree, locale)))}
   ${raw(renderFragments(fragments, tree, locale))}
-</section>`;
+</section>
+
+<button type="button" class="to-top" data-action="to-top" aria-label="${t(locale, "common.toTop")}" title="${t(locale, "common.toTop")}">${raw(icon("arrowUp"))}</button>`;
 }

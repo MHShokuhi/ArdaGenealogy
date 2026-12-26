@@ -1627,6 +1627,14 @@ html[dir="rtl"] [data-collapsible].is-collapsed > header .collapse-toggle .icon 
   position: fixed;
   inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
   inset-inline-end: calc(1rem + env(safe-area-inset-right, 0px));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
 }
 
 html[dir="rtl"] .to-top {

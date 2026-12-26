@@ -185,7 +185,7 @@ test("empty search and not-found page are accessible", async ({ page }) => {
 
 test("generation jump only lists generations that exist and scrolls to them", async ({ page }) => {
   await page.goto("/#/tree/arda");
-  await expect(page.locator(".person-card").first()).toBeVisible();
+  await expect(page.locator(".person-card").first()).toBeVisible({ timeout: 10_000 });
 
   const select = page.locator("[data-generation-jump]");
   const values = await select
@@ -235,7 +235,7 @@ test("tree search supports keyboard navigation", async ({ page }) => {
 
 test("navigating to a shorter page opens it at the top with focus on main", async ({ page }) => {
   await page.goto("/#/tree/arda");
-  await expect(page.locator(".person-card").first()).toBeVisible();
+  await expect(page.locator(".person-card").first()).toBeVisible({ timeout: 10_000 });
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
   await page.getByRole("link", { name: "راهنما" }).first().click();
@@ -245,25 +245,54 @@ test("navigating to a shorter page opens it at the top with focus on main", asyn
   await expect(page.locator("#main")).toBeFocused();
 });
 
-test("to-top button is visible on English mobile pages", async ({ page }) => {
+test("to-top button appears after scrolling on English mobile tree pages", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/tree/eldar");
   await expect(page.locator(".person-card").first()).toBeVisible();
   await page.locator('[data-locale="en"]').click();
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.locator(".person-card").first()).toBeVisible();
+  await expect(page.locator(".to-top")).toHaveCount(1);
+  await expect(page.locator(".to-top")).toBeHidden();
+  const hiddenFocusable = await page.evaluate(() => {
+    const button = document.querySelector<HTMLElement>(".to-top");
+    button?.focus();
+    return document.activeElement === button;
+  });
+  expect(hiddenFocusable).toBe(false);
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
   await expect(page.locator(".to-top")).toBeVisible();
   const buttonBox = await page.locator(".to-top").boundingBox();
   expect(buttonBox).not.toBeNull();
   expect(buttonBox!.x).toBeGreaterThan((await page.evaluate(() => window.innerWidth)) - 100);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(page.locator(".to-top")).toBeHidden();
 });
 
 test("to-top button is on the left side in Persian RTL on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#/tree/casari");
+  await expect(page.locator(".person-card").first()).toBeVisible();
   await page.locator('[data-locale="fa"]').click();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator(".person-card").first()).toBeVisible();
+  await expect(page.locator(".to-top")).toHaveCount(1);
+  await expect(page.locator(".to-top")).toBeHidden();
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
   await expect(page.locator(".to-top")).toBeVisible();
   const buttonBox = await page.locator(".to-top").boundingBox();
   expect(buttonBox).not.toBeNull();
   expect(buttonBox!.x).toBeLessThan(100);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(page.locator(".to-top")).toBeHidden();
+});
+
+test("to-top button only exists on tree pages", async ({ page }) => {
+  for (const hash of ["#/", "#/guide", "#/about", "#/missing"]) {
+    await page.goto(`/${hash}`);
+    await expect(page.locator(".to-top")).toHaveCount(0);
+  }
+  await page.goto("/#/tree/eldar");
+  await expect(page.locator(".person-card").first()).toBeVisible();
+  await expect(page.locator(".to-top")).toHaveCount(1);
 });

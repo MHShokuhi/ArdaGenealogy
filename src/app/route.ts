@@ -1,5 +1,6 @@
 import { loadManifest, loadTree } from "../data";
 import { direction, type Locale, t } from "../i18n";
+import { syncToTopButton } from "../lib/dom";
 import { treeName } from "../lib/format";
 import { html } from "../lib/html";
 import { saveLocale } from "../lib/prefs";
@@ -42,6 +43,7 @@ function paint(
     window.scrollTo({ top: restoreScroll ?? 0, behavior: "instant" });
     restoreScroll = null;
   }
+  syncToTopButton();
 }
 
 function loadingView(): string {

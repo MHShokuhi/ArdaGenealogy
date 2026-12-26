@@ -86,9 +86,11 @@ packages.
 Each tree carries a theme id from `scripts/lib/config.mjs`; `src/app/route.ts`
 sets it on `<body data-theme>`, and `src/styles.css` holds one accent block per
 theme. Home tree cards mirror the same accents through `--card-accent` and
-`--card-soft`, so a card matches its tree page. The floating to-top button is
-placed with logical `inset-inline-end` plus `env(safe-area-inset-right)` in LTR
-and `env(safe-area-inset-left)` in RTL.
+`--card-soft`, so a card matches its tree page. The tree-only floating to-top
+button appears once `window.scrollY` passes `TO_TOP_THRESHOLD` (320px) in
+`src/lib/dom.ts`; it is `visibility: hidden` until then so it leaves the tab
+order. Placement uses logical `inset-inline-end` plus `env(safe-area-inset-right)`
+in LTR and `env(safe-area-inset-left)` in RTL.
 
 ## Interaction model
 

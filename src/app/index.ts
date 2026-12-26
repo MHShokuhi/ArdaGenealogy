@@ -1,5 +1,11 @@
 import { isLocale } from "../i18n";
-import { highlight, openAncestors, scrollToElement, scrollToTop } from "../lib/dom";
+import {
+  highlight,
+  openAncestors,
+  scrollToElement,
+  scrollToTop,
+  syncToTopButton,
+} from "../lib/dom";
 import { scrollToPerson } from "./focus";
 import { applyLocale, renderRoute, setLocale, setRestoreScroll } from "./route";
 import {
@@ -59,6 +65,7 @@ function handleAction(action: string | undefined): void {
       break;
     case "to-top":
       scrollToTop();
+      document.getElementById("main")?.focus({ preventScroll: true });
       break;
     case "retry":
       void renderRoute();
@@ -149,6 +156,7 @@ function bindEvents(): void {
   });
 
   root.addEventListener("keydown", onSearchKeydown);
+  window.addEventListener("scroll", syncToTopButton, { passive: true });
 
   root.addEventListener("change", (event) => {
     const select = (event.target as HTMLElement).closest<HTMLSelectElement>(

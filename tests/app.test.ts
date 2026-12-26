@@ -224,6 +224,7 @@ describe("app", () => {
     expect(document.querySelectorAll("[data-collapsible].is-collapsed")).toHaveLength(0);
     click('[data-action="to-top"]');
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(document.activeElement?.id).toBe("main");
     click('[data-action="unknown-action"]');
 
     window.history.replaceState(null, "", "#/tree/eldar?focus=eldar%3Ap%3Aelrond");

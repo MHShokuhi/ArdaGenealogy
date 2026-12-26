@@ -46,6 +46,15 @@ export function scrollToTop(): void {
   window.scrollTo({ top: 0, behavior: scrollBehavior() });
 }
 
+const TO_TOP_THRESHOLD = 320;
+
+/** Shows the floating tree button only once the page has been scrolled down. */
+export function syncToTopButton(): void {
+  const button = document.querySelector<HTMLElement>(".to-top");
+  if (!button) return;
+  button.classList.toggle("is-visible", window.scrollY > TO_TOP_THRESHOLD);
+}
+
 export function openAncestors(element: HTMLElement): void {
   let current: HTMLElement | null = element;
   while (current) {
