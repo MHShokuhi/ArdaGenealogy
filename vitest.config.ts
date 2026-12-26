@@ -5,6 +5,9 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.test.ts"],
     setupFiles: ["./tests/setup-env.ts"],
+    // Coverage runs on small CI builders are several times slower than a dev
+    // machine; give route-render tests headroom without changing their asserts.
+    testTimeout: 30_000,
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts", "scripts/**/*.mjs", "shared/**/*.mjs"],
