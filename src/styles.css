@@ -15,13 +15,13 @@
   --on-dark: #f1ecdc;
   --on-dark-muted: #cfc7ad;
   --gold: #d9c27a;
-  --paper: #f4f0e6;
+  --paper: #d9d5c4;
   --surface: #faf6ec;
   --surface-2: #efe8d7;
   --ink: #2b2618;
   --ink-soft: #443d2b;
   --muted: #5a523c;
-  --line: #d8cdb2;
+  --line: #bdb399;
   --line-strong: #84744f;
   --shadow: 0 20px 50px #14160b26;
   --shadow-soft: 0 8px 24px #14160b14;
@@ -386,7 +386,7 @@ html[lang="en"] .section-heading h2 {
 .hero::before,
 .hero::after {
   z-index: -1;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   content: "";
   pointer-events: none;
   border-radius: 50%;
