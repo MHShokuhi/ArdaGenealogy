@@ -150,9 +150,15 @@ export function parseIndex(html) {
   const anchor = /<a[^>]+href="https:\/\/arda\.ir\/([^"#?]+)\/?"[^>]*>([\s\S]*?)<\/a>/g;
   for (const match of html.matchAll(anchor)) {
     const slug = (match[1] ?? "").replace(/\/$/, "");
-    const text = decodeEntities((match[2] ?? "").replace(/<[^>]*>/g, ""))
-      .replace(/\s+/g, " ")
-      .trim();
+    let rawText = match[2] ?? "";
+    // Apply removeHtmlTags repeatedly to prevent re-creation of tags
+    // (e.g., "<scrip<script>t>" becomes "<script>" after one pass)
+    let previous;
+    do {
+      previous = rawText;
+      rawText = rawText.replace(/<[^>]*>/g, "");
+    } while (rawText !== previous);
+    const text = decodeEntities(rawText).replace(/\s+/g, " ").trim();
     if (!slug || entries.has(slug)) continue;
     entries.set(slug, {
       slug,

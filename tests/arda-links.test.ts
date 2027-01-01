@@ -18,4 +18,18 @@ describe("Arda link helpers", () => {
       },
     ]);
   });
+
+  it("removes nested script tags that could re-create themselves", () => {
+    // This is the edge case CodeQL warns about: "<scrip<script>t>"
+    // could become "<script>" after one pass
+    expect(parseIndex('<a href="https://arda.ir/test/">test<script></a>')).toEqual([
+      {
+        slug: "test",
+        text: "test",
+        foldedText: "test",
+        url: "https://arda.ir/test/",
+        base: "test",
+      },
+    ]);
+  });
 });
